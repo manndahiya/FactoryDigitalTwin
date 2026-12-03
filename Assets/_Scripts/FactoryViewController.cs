@@ -6,7 +6,6 @@ public class FactoryViewController : MonoBehaviour
     [SerializeField] private PlayableDirector roofDirector;
     [SerializeField] private Transform mainCamera;
     [SerializeField] private Transform interiorView;
-    [SerializeField] private GameObject lightSwitch;
     [SerializeField] private GameObject interiorInfoPanel;
 
     private Vector3 homePosition;
@@ -33,7 +32,7 @@ public class FactoryViewController : MonoBehaviour
     public void ShowHome()
     {
         wantsInterior = false;
-       // interiorInfoPanel.SetActive(false);
+       interiorInfoPanel.SetActive(false);
     }
 
     private void Update()
@@ -60,7 +59,6 @@ public class FactoryViewController : MonoBehaviour
             Quaternion.Slerp(homeRotation, interiorView.rotation, cameraBlend)
         );
 
-       // lightSwitch.SetActive(progress >= 0.5f);
-       // interiorInfoPanel.SetActive(wantsInterior && progress == 1f);
+        interiorInfoPanel.SetActive(wantsInterior && progress == 1f);
     }
 }
